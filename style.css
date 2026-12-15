@@ -43,7 +43,7 @@ p {
     outline-offset: 3px;
 }
 
-#restart {
+#restart, #reset-score {
     background-color: #243b53;
     color: white;
     padding: 12px 25px;
@@ -51,9 +51,10 @@ p {
     border-radius: 8px;
     cursor: pointer;
     transition: background-color 0.2s;
+    margin: 5px;
 }
 
-#restart:hover {
+#restart:hover, #reset-score:hover {
     background-color: #486581;
 }
 
@@ -70,4 +71,27 @@ p {
 .cell.winner {
     background-color: #86efac;
     border-color: #16a34a;
+}
+
+#scoreboard {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 320px;
+}
+
+#scoreboard div {
+    flex: 1;
+    background-color: white;
+    padding: 12px;
+    border-radius: 8px;
+    color: #243b53;
+}
+
+#scoreboard span {
+    display: block;
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 8px;
 }
