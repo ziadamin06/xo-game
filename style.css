@@ -32,3 +32,26 @@ p {
     font-size: 40px;
     cursor: pointer;
 }
+
+#restart {
+    background-color: #243b53;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#restart:hover {
+    background-color: #486581;
+}
+
+@media (max-width: 480px) {
+    #board {
+        width: 90%;
+    }
+
+    .cell {
+        font-size: 30px;
+    }
+}
