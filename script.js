@@ -6,6 +6,10 @@ let currentPlayer = "X";
 function handleClick(event) {
     const cell = event.target;
 
+    if (cell.textContent !== "") {
+        return;
+    }
+
     cell.textContent = currentPlayer;
 
     currentPlayer = currentPlayer === "X" ? "O" : "X";
