@@ -31,6 +31,16 @@ p {
     border-radius: 10px;
     font-size: 40px;
     cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.cell:hover {
+    background-color: #d9e2ec;
+}
+
+.cell:focus-visible {
+    outline: 3px solid #3498db;
+    outline-offset: 3px;
 }
 
 #restart {
@@ -40,6 +50,7 @@ p {
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 #restart:hover {
@@ -56,15 +67,7 @@ p {
     }
 }
 
-.cell {
-    transition: background-color 0.2s;
-}
-
-.cell:focus-visible {
-    outline: 3px solid #3498db;
-    outline-offset: 3px;
-}
-
-#restart {
-    transition: background-color 0.2s;
+.cell.winner {
+    background-color: #86efac;
+    border-color: #16a34a;
 }
