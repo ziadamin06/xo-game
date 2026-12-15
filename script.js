@@ -1,6 +1,9 @@
 const cells = document.querySelectorAll(".cell");
 const statusText = document.querySelector("p");
 
+const restartButton = document.getElementById("restart");
+const resetScoreButton = document.getElementById("reset-score");
+
 let currentPlayer = "X";
 let gameOver = false;
 
@@ -80,6 +83,30 @@ function handleClick(event) {
     statusText.textContent = `Player ${currentPlayer}'s turn`;
 }
 
+function restartGame() {
+    cells.forEach(cell => {
+        cell.textContent = "";
+        cell.classList.remove("winner");
+    });
+
+    currentPlayer = "X";
+    gameOver = false;
+
+    statusText.textContent = "Player X's turn";
+}
+
+function resetScore() {
+    scoreX = 0;
+    scoreO = 0;
+    scoreDraw = 0;
+
+    updateScoreboard();
+    restartGame();
+}
+
 cells.forEach(cell => {
     cell.addEventListener("click", handleClick);
 });
+
+restartButton.addEventListener("click", restartGame);
+resetScoreButton.addEventListener("click", resetScore);
