@@ -55,3 +55,16 @@ p {
         font-size: 30px;
     }
 }
+
+.cell {
+    transition: background-color 0.2s;
+}
+
+.cell:focus-visible {
+    outline: 3px solid #3498db;
+    outline-offset: 3px;
+}
+
+#restart {
+    transition: background-color 0.2s;
+}
