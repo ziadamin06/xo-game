@@ -4,6 +4,10 @@ const statusText = document.querySelector("p");
 let currentPlayer = "X";
 let gameOver = false;
 
+let scoreX = 0;
+let scoreO = 0;
+let scoreDraw = 0;
+
 const winPatterns = [
     [0, 1, 2],
     [3, 4, 5],
@@ -14,6 +18,12 @@ const winPatterns = [
     [0, 4, 8],
     [2, 4, 6]
 ];
+
+function updateScoreboard() {
+    document.getElementById("score-x").textContent = scoreX;
+    document.getElementById("score-o").textContent = scoreO;
+    document.getElementById("score-draw").textContent = scoreDraw;
+}
 
 function checkWin() {
     return winPatterns.find(pattern =>
@@ -46,12 +56,22 @@ function handleClick(event) {
             cells[index].classList.add("winner");
         });
 
+        if (currentPlayer === "X") {
+            scoreX++;
+        } else {
+            scoreO++;
+        }
+
+        updateScoreboard();
         return;
     }
 
     if ([...cells].every(cell => cell.textContent !== "")) {
         statusText.textContent = "It's a draw!";
         gameOver = true;
+
+        scoreDraw++;
+        updateScoreboard();
         return;
     }
 
