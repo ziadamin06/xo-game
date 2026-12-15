@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,6 +10,23 @@
 
     <h1>XO Game</h1>
     <p>Player X's turn</p>
+
+    <div id="scoreboard">
+        <div>
+            Player X
+            <span id="score-x">0</span>
+        </div>
+
+        <div>
+            Draws
+            <span id="score-draw">0</span>
+        </div>
+
+        <div>
+            Player O
+            <span id="score-o">0</span>
+        </div>
+    </div>
 
     <div id="board">
         <button class="cell"></button>
@@ -27,7 +43,8 @@
     </div>
 
     <button id="restart">Restart Game</button>
-    
+    <button id="reset-score">Reset Score</button>
+
     <script src="script.js"></script>
 </body>
 </html>
